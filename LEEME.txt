@@ -1,0 +1,91 @@
+NUESTRAS RECETAS
+
+App web para guardar recetas entre dos. Todo lo de esta puesta en marcha lo hace
+uno de los dos, una sola vez, en un ordenador. Los nombres de los botones de
+Firebase y GitHub pueden cambiar un poco.
+
+
+PARTE 1. PUBLICARLA Y VERLA EN EL MÓVIL (con GitHub Pages, gratis)
+
+1. Descomprime el zip en una carpeta.
+2. Entra en https://github.com con tu cuenta y crea un repositorio nuevo, por
+   ejemplo "recetas". Tiene que ser público (Public) si la cuenta es gratuita.
+3. En el repositorio: Add file > Upload files. Arrastra los archivos de DENTRO
+   de la carpeta (index.html tiene que quedar en la raíz) y pulsa Commit changes.
+4. Settings > Pages. En Source elige "Deploy from a branch"; en Branch elige
+   main y la carpeta / (root). Pulsa Save.
+5. Espera a que termine de publicarse y abre en el móvil:
+   https://TU-USUARIO.github.io/recetas/
+
+De momento funciona en modo de prueba: no hay registro y lo que apuntes se queda
+solo en ese móvil. Esas recetas NO pasan a la versión compartida, así que no
+metas todavía las buenas.
+
+
+PARTE 2. CUENTAS Y RECETARIO COMPARTIDO
+
+1. Crea el proyecto. Entra en https://console.firebase.google.com con una cuenta
+   de Google y crea un proyecto. Google Analytics no hace falta. Quédate en el
+   plan gratuito, Spark.
+2. Activa el registro. Security > Authentication > pestaña Sign-in method >
+   activa "Email/password" > Save.
+3. Crea la base de datos. Databases & Storage > Firestore > Create database.
+   Elige una ubicación de Europa y el modo de producción (Production mode).
+   Después abre la pestaña de reglas (Rules), borra lo que haya, pega entero el
+   contenido del archivo firestore.rules y pulsa Publish.
+4. Conecta la app. En la configuración del proyecto (rueda dentada), en "Tus
+   apps", añade una app web (icono </>). Aparecerá un bloque firebaseConfig.
+   Abre config.js con el Bloc de notas (o TextEdit en Mac) y copia cada valor
+   entre las comillas que le corresponden. Guarda el archivo.
+5. Vuelve a subirla. En GitHub: Add file > Upload files, arrastra el config.js
+   ya relleno y pulsa Commit changes. Sustituye al anterior y la dirección no
+   cambia.
+
+El repositorio es público, pero ahí solo está el código. Las recetas y las
+cuentas están en Firebase, protegidas por las reglas del paso 3. No te saltes ese
+paso. Usa un proyecto de Firebase nuevo, no el de otra app: cada proyecto tiene
+sus propias reglas.
+
+
+PARTE 3. EMPEZAR A USARLA
+
+1. Abre la dirección, crea tu cuenta y pulsa "Crear un recetario".
+2. Pulsa "Enviar invitación" y mándasela a tu pareja.
+3. Tu pareja abre el enlace, crea su cuenta y pulsa "Unirme".
+4. Guardad una receta cada uno y comprobad que le aparece al otro.
+
+Para tenerla como una app:
+- iPhone: ábrela en Safari > Compartir > Añadir a pantalla de inicio.
+- Android: ábrela en Chrome > menú > Añadir a pantalla de inicio o Instalar.
+
+El código de invitación da acceso al recetario. Compártelo solo con tu pareja.
+Caben hasta 6 personas. Está en Ajustes por si lo necesitas otra vez.
+
+
+QUÉ SE COMPARTE
+
+- Entre los dos: recetas, favoritas, cuándo hicisteis cada plato, lo que hay en
+  casa y la compra.
+- En cada dispositivo: colores, letra, tema, libro y orden de la lista.
+
+
+SIN CONEXIÓN
+
+Hay que abrir la app e iniciar sesión una vez con conexión. Después se abre sin
+ella, y los cambios se envían al volver la conexión con la app abierta. Crear la
+cuenta y unirse a un recetario sí necesitan conexión. No borréis los datos del
+navegador mientras haya cambios sin enviar.
+Si los dos editáis la misma receta sin conexión, queda la última que se envíe.
+
+
+ARCHIVOS
+
+- index.html: la app entera (diseño y código).
+- config.js: los datos de tu proyecto de Firebase. No son secretos: lo que
+  protege las recetas son las reglas de Firestore.
+- firestore.rules: quién puede leer y escribir. Solo tiene efecto cuando se pega
+  en Firebase.
+- sw.js: guarda la app en el dispositivo para que se abra sin conexión.
+- manifest.json e icono-*.png: nombre e icono en el móvil.
+
+Para cambiar algo más adelante, edita los archivos y vuelve a subirlos a GitHub. Las recetas no se pierden: están en Firebase.

@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada persona guarda en qué recetario está. Solo ella lo ve.
+    match /usuarios/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // El identificador del recetario es el código de invitación.
+    match /recetarios/{codigo} {
+      function entrado() { return request.auth != null; }
+      function yo() { return request.auth.uid; }
+
+      allow get: if entrado() && yo() in resource.data.miembros;
+
+      allow create: if entrado()
+        && codigo.matches('^[A-HJ-NP-Z2-9]{10}$')
+        && request.resource.data.keys().hasOnly(['miembros'])
+        && request.resource.data.miembros == [yo()];
+
+      // Con el código, cada uno solo puede añadirse a sí mismo. Máximo 6 personas.
+      allow update: if entrado()
+        && request.resource.data.keys().hasOnly(['miembros'])
+        && ((yo() in resource.data.miembros
+              && request.resource.data.miembros == resource.data.miembros)
+          || (!(yo() in resource.data.miembros)
+              && resource.data.miembros.size() < 6
+              && request.resource.data.miembros == resource.data.miembros.concat([yo()])));
+
+      // Recetas, lo que hay en casa y la compra: solo para quienes están en el recetario.
+      match /{lista}/{elemento} {
+        allow read, write: if request.auth != null
+          && lista in ['recetas', 'nevera', 'compra']
+          && request.auth.uid in get(/databases/$(database)/documents/recetarios/$(codigo)).data.miembros;
+      }
+    }
+  }
+}
