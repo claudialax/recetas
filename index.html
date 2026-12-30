@@ -373,7 +373,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;mar
 <h3 id="h-tema" style="margin-top:24px">Tema</h3><div class="seg s3" id="o-tema" role="radiogroup" aria-labelledby="h-tema"></div>
 <h3 id="lh">Libro al abrir la app</h3>
 <div class="seg" role="radiogroup" aria-labelledby="lh"><label><input type="radio" name="libro" id="v-r" value="2">Rápido</label><label><input type="radio" name="libro" id="v-n" value="2.8">Normal</label><label><input type="radio" name="libro" id="v-l" value="4">Lento</label><label><input type="radio" name="libro" id="v-x" value="no">Sin libro</label></div>
-<p id="lv">Estos ajustes se guardan solo en este dispositivo: cada uno puede tener los suyos.</p>
+<p id="lv">Estos ajustes se guardan solo en este dispositivo.</p>
 <div class="row"><button class="b q" id="see">Ver el libro</button><button class="b q" id="ini">Volver al diseño inicial</button><button class="b q" id="inst" hidden>Instalar en este dispositivo</button></div>
 <div id="cu" hidden><p id="who"></p><button class="b q" id="out">Cerrar sesión</button></div></div></dialog>
 <style>#code{font:700 clamp(28px,8vw,38px)/1.1 var(--fb),system-ui,sans-serif;letter-spacing:.06em;margin:0 0 16px;user-select:all}#acc p{margin-top:0}#code+div{margin-bottom:22px}
@@ -651,7 +651,7 @@ $('vb').onclick=e=>{
   if(e.target.closest('[data-casa]')){mirar=!mirar;show(openId);$('l-casa').focus({preventScroll:true});return}const b=e.target.closest('[data-l]'),r=rec.find(x=>x.id===openId);if(!b||!r)return;const x=arr(r.ingredientes)[+b.dataset.l];prueba('ve',()=>enLista(r,x)?cc.doc(idc(r,x)).delete():pon(r,x))};
 $('old').onclick=()=>show($('old').dataset.id);
 $('mo').onclick=e=>{const m=e.target.dataset.m;if(m){mom=mom===m?null:m;draw()}};
-$('tm').onchange=draw;$('or').onchange=()=>{try{localStorage.setItem('orden',$('or').value)}catch{}draw()};
+$('tm').onchange=draw;$('or').onchange=()=>{try{localStorage.setItem('orden',$('or').value)}catch{}draw();alGuardar?.()};
 try{if(localStorage.getItem('orden')==='h')$('or').value='h'}catch{}
 $('edit').onclick=()=>{const r=rec.find(x=>x.id===openId);if(r)edit(r)};
 $('vc').onclick=()=>$('view').close();
@@ -752,8 +752,25 @@ async function remote(){
     if(!libros.some(b=>b.id===k)){const v=guardados(auth.currentUser.uid).find(b=>b.id===k);libros.push({id:k,n:v?.n||'Nuestras recetas',c:v?.c||'olivar',g:v?.g||1,k:0})}
     subs.set(k,F.onSnapshot(F.doc(db,'recetarios',k),d=>{const x=libros.find(b=>b.id===k);if(!x||!d.exists())return;const v=d.data();x.n=String(v.nombre||'Nuestras recetas');x.c=v.portada||'olivar';x.g=arr(v.miembros).length||1;anota();refresca()},()=>{}))}}
   function suelta(k){subs.get(k)?.();subs.delete(k)}
-  function sueltaTodo(){for(const f of subs.values())f();subs.clear();libros=[];ahora=null;$('es').close()}
+  function sueltaTodo(){subA?.();subA=null;alGuardar=null;for(const f of subs.values())f();subs.clear();libros=[];ahora=null;$('es').close()}
   const mio=()=>F.doc(db,'usuarios',auth.currentUser.uid);
+  // Ajustes de cada persona: van en su cuenta. usuarios/{uid}.ajustes = {fondo, boton, letra, tema, libro, orden}
+  let subA=null;
+  const misAjustes=()=>({...aspecto,libro:libro.vel(),orden:$('or').value});
+  const deQuien=v=>{try{if(v)localStorage.setItem('aspecto-de',v);return localStorage.getItem('aspecto-de')}catch{return null}};
+  function aplica(a){let c=false;for(const k in OPC)if(Object.hasOwn(OPC[k],a[k])&&aspecto[k]!==a[k]){aspecto[k]=a[k];c=true}
+    if(['2','2.8','4','no'].includes(a.libro)&&a.libro!==libro.vel()){libro.vel(a.libro);for(const x of document.getElementsByName('libro'))x.checked=x.value===a.libro}
+    if(['n','h','f'].includes(a.orden)&&a.orden!==$('or').value){$('or').value=a.orden;try{localStorage.setItem('orden',a.orden)}catch{}draw()}
+    if(c){const g=alGuardar;alGuardar=null;guardar();alGuardar=g;rotula()}}
+  function sigueAjustes(uid){subA?.();alGuardar=null;
+    $('lv').textContent='Los colores, la letra y el libro se guardan en tu cuenta: los verás igual en todos tus dispositivos. Cada persona tiene los suyos. La portada es la misma para todos.';
+    const sube=()=>{deQuien(uid);envia(F.setDoc(mio(),{ajustes:misAjustes()},{merge:true})).catch(()=>{})};
+    subA=F.onSnapshot(mio(),{includeMetadataChanges:true},d=>{const v=d.exists()?d.data().ajustes:null;
+      if(v)aplica(v);
+      else if(d.metadata?.fromCache)return; // sin respuesta del servidor no se sabe si ya había ajustes
+      else if(deQuien()&&deQuien()!==uid)aplica({...INICIAL,libro:'2.8',orden:'n'}); // este dispositivo lo usaba otra cuenta
+      else{let hay=false;try{hay=!!(localStorage.getItem('aspecto')||localStorage.getItem('libro')||localStorage.getItem('orden'))}catch{}if(hay){alGuardar=sube;sube();return}}
+      if(v||!d.metadata?.fromCache)deQuien(uid);alGuardar=sube},()=>{})}
   // Lo que necesita respuesta del servidor no espera para siempre.
   const pronto=p=>Promise.race([p,new Promise((_,m)=>setTimeout(()=>m({code:'unavailable'}),15000))]);
   const red=()=>{if(!navigator.onLine)throw{aviso:'Para esto hace falta conexión.'}};
@@ -787,6 +804,7 @@ async function remote(){
 
   U.onAuthStateChanged(auth,async u=>{turn++;code=null;sueltaTodo();unwatch();off(true);$('join').hidden=true;$('login').hidden=!!u;
     if(!u){mode(reg);return}
+    sigueAjustes(u.uid);
     say('Abriendo el recetario','Un momento.');const u0=ultimo(u.uid);if(u0){open(u0);if(invited)askOther()}const t2=turn;
     try{const d=await F.getDoc(F.doc(db,'usuarios',u.uid));if(t2!==turn)return;const v=d.exists()?d.data():{},ks=[...new Set([v.recetario,...arr(v.recetarios)].map(x=>x&&clean(x)).filter(Boolean))],k=clean(v.recetario||'')||ks[0];sigue(ks);refresca();if(u0&&(k===u0||!k))return;$('msg').hidden=true;
       if(k){open(k);if(invited)askOther()}
@@ -803,12 +821,13 @@ const muestra={fondo:o=>`<i style="background:${o[1]}"></i>`,boton:o=>`<i style=
 for(const k in OPC){$('o-'+k).innerHTML=Object.entries(OPC[k]).map(([id,o])=>`<label><input type="radio" name="a-${k}" id="a-${k}-${id}" value="${id}">${muestra[k](o)}${o[0]}</label>`).join('');
   $('o-'+k).onchange=e=>{aspecto[k]=e.target.value;guardar()}}
 const actual=()=>{for(const k of['fondo','boton'])$('c-'+k).innerHTML=`<i style="background:${COLORES[aspecto[k]][1]}"></i>${COLORES[aspecto[k]][0]}`;$('c-letra').textContent=LETRAS[aspecto.letra][0]};
-function guardar(){pintar();rotula();actual();for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;try{localStorage.setItem('aspecto',JSON.stringify(aspecto))}catch{}}
+let alGuardar=null; // con sesión iniciada, guarda los ajustes en la cuenta
+function guardar(){pintar();rotula();actual();for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;try{localStorage.setItem('aspecto',JSON.stringify(aspecto))}catch{}alGuardar?.()}
 for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;
 actual();
 for(const d of document.querySelectorAll('.aj'))d.addEventListener('toggle',()=>{if(d.open)for(const o of document.querySelectorAll('.aj'))if(o!==d)o.open=false});
-$('ini').onclick=()=>{Object.assign(aspecto,INICIAL);guardar();libro.vel('2.8');$('v-n').checked=true};
-for(const x of document.getElementsByName('libro'))x.onchange=()=>libro.vel(x.value);
+$('ini').onclick=()=>{Object.assign(aspecto,INICIAL);libro.vel('2.8');guardar();$('v-n').checked=true};
+for(const x of document.getElementsByName('libro'))x.onchange=()=>{libro.vel(x.value);alGuardar?.()};
 $('see').onclick=()=>{$('acc').close();libro.play(true)};
 let ask2;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask2=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{const e=ask2;ask2=null;$('inst').hidden=true;await e?.prompt()};
