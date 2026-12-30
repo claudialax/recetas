@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Cada persona guarda en qué recetario está. Solo ella lo ve.
+    // Cada persona guarda qué recetarios tiene. Solo ella lo ve.
     match /usuarios/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
@@ -11,22 +11,34 @@ service cloud.firestore {
     match /recetarios/{codigo} {
       function entrado() { return request.auth != null; }
       function yo() { return request.auth.uid; }
+      function antes() { return resource.data; }
+      function ahora() { return request.resource.data; }
+      function cambia(campos) { return ahora().diff(antes()).affectedKeys().hasOnly(campos); }
+      function valido() {
+        return ahora().keys().hasOnly(['miembros', 'nombre', 'portada'])
+          && ahora().get('nombre', 'x') is string && ahora().get('nombre', 'x').size() <= 60
+          && ahora().get('portada', 'x') is string && ahora().get('portada', 'x').size() <= 20;
+      }
 
-      allow get: if entrado() && yo() in resource.data.miembros;
+      allow get: if entrado() && yo() in antes().miembros;
 
-      allow create: if entrado()
+      allow create: if entrado() && valido()
         && codigo.matches('^[A-HJ-NP-Z2-9]{10}$')
-        && request.resource.data.keys().hasOnly(['miembros'])
-        && request.resource.data.miembros == [yo()];
+        && ahora().miembros == [yo()];
 
-      // Con el código, cada uno solo puede añadirse a sí mismo. Máximo 6 personas.
-      allow update: if entrado()
-        && request.resource.data.keys().hasOnly(['miembros'])
-        && ((yo() in resource.data.miembros
-              && request.resource.data.miembros == resource.data.miembros)
-          || (!(yo() in resource.data.miembros)
-              && resource.data.miembros.size() < 6
-              && request.resource.data.miembros == resource.data.miembros.concat([yo()])));
+      allow update: if entrado() && valido() && (
+        // Quien está dentro puede cambiar el nombre y la portada.
+        (yo() in antes().miembros && cambia(['nombre', 'portada']))
+        // Quien está dentro puede salirse, pero no echar a nadie.
+        || (yo() in antes().miembros && cambia(['miembros'])
+            && ahora().miembros == antes().miembros.removeAll([yo()]))
+        // Con el código, cada uno solo puede añadirse a sí mismo. Máximo 6 personas.
+        || (!(yo() in antes().miembros) && cambia(['miembros'])
+            && antes().miembros.size() < 6
+            && ahora().miembros == antes().miembros.concat([yo()])));
+
+      // Solo se puede borrar si no queda nadie más.
+      allow delete: if entrado() && antes().miembros == [yo()];
 
       // Recetas, lo que hay en casa y la compra: solo para quienes están en el recetario.
       match /{lista}/{elemento} {

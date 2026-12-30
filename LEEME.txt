@@ -1,53 +1,19 @@
 NUESTRAS RECETAS
 
-App web para guardar recetas entre dos. Todo lo de esta puesta en marcha lo hace
-uno de los dos, una sola vez, en un ordenador. Los nombres de los botones de
-Firebase y GitHub pueden cambiar un poco.
+Copia completa de vuestra app, ya conectada con Firebase (proyecto recetas-8c27a).
+
+PARA ACTUALIZARLA
+
+1. Si han cambiado las reglas: Firebase > Firestore > Reglas. Borra lo que haya,
+   pega entero el contenido de firestore.rules y pulsa Publicar.
+2. En GitHub: Add file > Upload files. Arrastra los archivos de dentro de la
+   carpeta y pulsa Commit changes. Los que se llaman igual se sustituyen.
+3. En unos 10 minutos os sale a los dos al abrir la app con conexión.
+
+Las recetas y las cuentas están en Firebase: actualizar la app no las toca.
 
 
-PARTE 1. PUBLICARLA Y VERLA EN EL MÓVIL (con GitHub Pages, gratis)
-
-1. Descomprime el zip en una carpeta.
-2. Entra en https://github.com con tu cuenta y crea un repositorio nuevo, por
-   ejemplo "recetas". Tiene que ser público (Public) si la cuenta es gratuita.
-3. En el repositorio: Add file > Upload files. Arrastra los archivos de DENTRO
-   de la carpeta (index.html tiene que quedar en la raíz) y pulsa Commit changes.
-4. Settings > Pages. En Source elige "Deploy from a branch"; en Branch elige
-   main y la carpeta / (root). Pulsa Save.
-5. Espera a que termine de publicarse y abre en el móvil:
-   https://TU-USUARIO.github.io/recetas/
-
-De momento funciona en modo de prueba: no hay registro y lo que apuntes se queda
-solo en ese móvil. Esas recetas NO pasan a la versión compartida, así que no
-metas todavía las buenas.
-
-
-PARTE 2. CUENTAS Y RECETARIO COMPARTIDO
-
-1. Crea el proyecto. Entra en https://console.firebase.google.com con una cuenta
-   de Google y crea un proyecto. Google Analytics no hace falta. Quédate en el
-   plan gratuito, Spark.
-2. Activa el registro. Security > Authentication > pestaña Sign-in method >
-   activa "Email/password" > Save.
-3. Crea la base de datos. Databases & Storage > Firestore > Create database.
-   Elige una ubicación de Europa y el modo de producción (Production mode).
-   Después abre la pestaña de reglas (Rules), borra lo que haya, pega entero el
-   contenido del archivo firestore.rules y pulsa Publish.
-4. Conecta la app. En la configuración del proyecto (rueda dentada), en "Tus
-   apps", añade una app web (icono </>). Aparecerá un bloque firebaseConfig.
-   Abre config.js con el Bloc de notas (o TextEdit en Mac) y copia cada valor
-   entre las comillas que le corresponden. Guarda el archivo.
-5. Vuelve a subirla. En GitHub: Add file > Upload files, arrastra el config.js
-   ya relleno y pulsa Commit changes. Sustituye al anterior y la dirección no
-   cambia.
-
-El repositorio es público, pero ahí solo está el código. Las recetas y las
-cuentas están en Firebase, protegidas por las reglas del paso 3. No te saltes ese
-paso. Usa un proyecto de Firebase nuevo, no el de otra app: cada proyecto tiene
-sus propias reglas.
-
-
-PARTE 3. EMPEZAR A USARLA
+EMPEZAR A USARLA
 
 1. Abre la dirección, crea tu cuenta y pulsa "Crear un recetario".
 2. Pulsa "Enviar invitación" y mándasela a tu pareja.
@@ -58,13 +24,17 @@ Para tenerla como una app:
 - iPhone: ábrela en Safari > Compartir > Añadir a pantalla de inicio.
 - Android: ábrela en Chrome > menú > Añadir a pantalla de inicio o Instalar.
 
-El código de invitación da acceso al recetario. Compártelo solo con tu pareja.
-Caben hasta 6 personas. Está en Ajustes por si lo necesitas otra vez.
+Cada recetario tiene su código de invitación, en Ajustes. Da acceso a ese
+recetario: compártelo solo con quien quieras. Caben hasta 6 personas en cada uno.
+
+Para cambiar de recetario o crear otro, toca su nombre, arriba. El lápiz de la
+mesa sirve para cambiar el nombre o la portada, o para dejarlo. Si lo deja la
+última persona, sus recetas se borran para siempre.
 
 
 QUÉ SE COMPARTE
 
-- Entre los dos: recetas, favoritas, cuándo hicisteis cada plato, lo que hay en
+- Entre quienes estáis en el recetario: su nombre y portada, recetas, favoritas, cuándo hicisteis cada plato, lo que hay en
   casa y la compra.
 - En cada dispositivo: colores, letra, tema, libro y orden de la lista.
 
@@ -86,6 +56,7 @@ ARCHIVOS
 - firestore.rules: quién puede leer y escribir. Solo tiene efecto cuando se pega
   en Firebase.
 - sw.js: guarda la app en el dispositivo para que se abra sin conexión.
+- mesa-movil.webp y mesa-pc.webp: la imagen de la mesa.
 - manifest.json e icono-*.png: nombre e icono en el móvil.
 
 Para cambiar algo más adelante, edita los archivos y vuelve a subirlos a GitHub. Las recetas no se pierden: están en Firebase.

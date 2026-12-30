@@ -3,10 +3,11 @@
 <title>Nuestras recetas</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#c92a1b">
+<link rel="preload" as="image" href="mesa-movil.webp" media="(max-aspect-ratio:9999/10000)"><link rel="preload" as="image" href="mesa-pc.webp" media="(min-aspect-ratio:1/1)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;600&family=Fredoka:wght@600&family=Gabarito:wght@600;700&family=Lilita+One&family=Nunito:wght@400;600;700&family=Outfit:wght@400;600&family=Source+Sans+3:wght@400;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Figtree:wght@400;600&family=Fredoka:wght@600&family=Gabarito:wght@600;700&family=Lilita+One&family=Nunito:wght@400;600;700&family=Outfit:wght@400;600&family=Source+Sans+3:wght@400;600&family=Pacifico&family=Playfair+Display:wght@600&family=Young+Serif&display=swap">
 <style>
 :root{color-scheme:light dark;
 /* Diseño: colores y letra */
@@ -32,25 +33,39 @@ button{cursor:pointer;min-height:44px}
 </style>
 <script>
 // ---------- Aspecto: se elige en Ajustes y se recuerda en cada dispositivo ----------
-// Fondo: nombre, cabecera, texto de cabecera, tinta, fondo claro, fondo oscuro, tinta oscura, intensidad de fichas, mezcla
-const FONDOS={
-tomate:['Tomate','#c92a1b','#ffffff','#2b1210','#fff','#1d1110','#fbeeea','100%','#fff'],
-azulejo:['Azulejo','#1d4e9e','#ffffff','#10254a','#fff','#0b1730','#eaf1ff','62%','#e6f0ff'],
-olivar:['Olivar','#3d5a27','#fbffe9','#22300f','#fafcf3','#141b0c','#f1f6e4','60%','#eef0d6'],
-berenjena:['Berenjena','#4a1d55','#ffffff','#33103c','#fffafc','#1b0c20','#fbeefd','58%','#fbe3f0'],
-mantequilla:['Mantequilla','#ffe08a','#40230f','#40230f','#fffdf5','#201509','#fff3dc','55%','#fff3cf'],
-melocoton:['Melocotón','#ffc7b3','#4d1c33','#4d1c33','#fffaf8','#210f18','#ffeef0','45%','#fff0ea']};
-const BOTONES={amarillo:['Amarillo','#ffd447','#2b1210'],dorado:['Dorado','#e8bd55','#2b1f0a'],melocoton:['Melocotón','#ffb59e','#3a1244'],lila:['Lila','#dcc0f5','#2d1240'],rojo:['Rojo','#cf3f28','#ffffff'],ciruela:['Ciruela','#7c2850','#ffffff'],azul:['Azul','#1d4e9e','#ffffff'],verde:['Verde','#3d5a27','#ffffff']};
+// Color: nombre, color, texto encima. Si trae más datos: tinta, fondo claro, fondo oscuro, tinta oscura, intensidad de fichas y mezcla; si no, se calculan.
+const COLORES={
+tomate:['Rojo','#c92a1b','#ffffff','#2b1210','#fff','#1d1110','#fbeeea','100%','#fff'],
+granate:['Granate','#7a1f3d','#ffffff'],
+berenjena:['Morado','#4a1d55','#ffffff','#33103c','#fffafc','#1b0c20','#fbeefd','58%','#fbe3f0'],
+azulejo:['Azul','#1d4e9e','#ffffff','#10254a','#fff','#0b1730','#eaf1ff','62%','#e6f0ff'],
+turquesa:['Turquesa','#0e6e6e','#ffffff'],
+olivar:['Oliva','#3d5a27','#fbffe9','#22300f','#fafcf3','#141b0c','#f1f6e4','60%','#eef0d6'],
+carbon:['Carbón','#2f2d36','#ffffff'],
+dorado:['Dorado','#e8bd55','#2b1f0a'],
+lila:['Lila','#d3bdf3','#33103c'],
+rosa:['Rosa','#f6a9bd','#4d1c33'],
+melocoton:['Melocotón','#ffc0a8','#4d1c33','#4d1c33','#fffaf8','#210f18','#ffeef0','45%','#fff0ea'],
+celeste:['Celeste','#a8d8f0','#10254a'],
+menta:['Menta','#a4dcc3','#17382b'],
+amarillo:['Amarillo','#ffd447','#2b1210'],
+mantequilla:['Vainilla','#ffe08a','#40230f','#40230f','#fffdf5','#201509','#fff3dc','55%','#fff3cf'],
+crema:['Crema','#f1e4cd','#40230f']};
+for(const c of Object.values(COLORES))if(c.length<4)c.push(`color-mix(in oklab,${c[1]} 26%,#1c1018)`,`color-mix(in oklab,${c[1]} 5%,#fff)`,`color-mix(in oklab,${c[1]} 13%,#130c10)`,`color-mix(in oklab,${c[1]} 9%,#fff)`,'55%',`color-mix(in oklab,${c[1]} 15%,#fff)`);
+const ANTES={rojo:'tomate',ciruela:'granate',azul:'azulejo',verde:'olivar'}; // nombres antiguos guardados en algún dispositivo
 // Letra: nombre, títulos, texto, grosor, tamaño de los títulos
-const LETRAS={mano:['A mano','Caveat','Nunito',700,1.28],redonda:['Redondeada','Fredoka','Nunito',600,1],clasica:['Clásica','Gabarito','Figtree',700,1],libro:['De libro','Young Serif','Source Sans 3',400,.94],cartel:['Cartel','Lilita One','Nunito',400,1.04],limpia:['Limpia','Outfit','Outfit',600,1]};
+const LETRAS={mano:['A mano','Caveat','Nunito',700,1.28],redonda:['Redondeada','Fredoka','Nunito',600,1],clasica:['Clásica','Gabarito','Figtree',700,1],libro:['De libro','Young Serif','Source Sans 3',400,.94],cartel:['Cartel','Lilita One','Nunito',400,1.04],limpia:['Limpia','Outfit','Outfit',600,1],pasteleria:['Pastelería','Pacifico','Nunito',400,.9],pizarra:['Pizarra','Amatic SC','Nunito',700,1.36],elegante:['Elegante','Playfair Display','Source Sans 3',600,.95]};
 const TEMAS={auto:['Automático'],light:['Claro'],dark:['Oscuro']};
-const INICIAL={fondo:'olivar',boton:'dorado',letra:'mano',tema:'auto'},OPC={fondo:FONDOS,boton:BOTONES,letra:LETRAS,tema:TEMAS};
+const INICIAL={fondo:'olivar',boton:'dorado',letra:'mano',tema:'auto'},OPC={fondo:COLORES,boton:COLORES,letra:LETRAS,tema:TEMAS};
 const aspecto={...INICIAL};
-try{const g=JSON.parse(localStorage.getItem('aspecto'));for(const k in OPC)if(g&&Object.hasOwn(OPC[k],g[k]))aspecto[k]=g[k]}catch{}
+try{const g=JSON.parse(localStorage.getItem('aspecto'));for(const k in OPC){const v=k==='boton'&&ANTES[g?.[k]]||g?.[k];if(Object.hasOwn(OPC[k],v))aspecto[k]=v}}catch{}
 function luz(h){const c=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+// Distancia entre dos colores tal como los ve el ojo (OKLab): por debajo de 0,08 casi no se distinguen.
+function lab(h){const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}),l=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.63*b);return[.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]}
+const lejos=(a,b)=>{const x=lab(a),y=lab(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
 function pintar(){
-  const R=document.documentElement,f=FONDOS[aspecto.fondo],b=BOTONES[aspecto.boton],l=LETRAS[aspecto.letra];
-  const x=luz(f[1]),y=luz(b[1]),igual=(Math.max(x,y)+.05)/(Math.min(x,y)+.05)<1.9; // botón y cabecera demasiado parecidos
+  const R=document.documentElement,f=COLORES[aspecto.fondo],b=COLORES[aspecto.boton],l=LETRAS[aspecto.letra];
+  const x=luz(f[1]),y=luz(b[1]),igual=lejos(f[1],b[1])<.08; // botón y cabecera demasiado parecidos
   const v={red:f[1],hi:f[2],dark:f[3],bg:`light-dark(${f[4]},${f[5]})`,ink:`light-dark(${f[3]},${f[6]})`,m:f[7],mt:f[8],sun:b[1],si:b[2],
     ib:igual?f[2]:b[1],dc:x>.4?f[2]:y>.4&&!igual?b[1]:'#ffd447',ft:`'${l[1]}'`,fb:`'${l[2]}'`,tw:l[3],ts:l[4]};
   for(const k in v)R.style.setProperty('--'+k,v[k]);
@@ -62,12 +77,15 @@ pintar();
 </script></head><body>
 <!-- Libro que se abre al entrar. Para quitarlo, borra desde aquí hasta "fin del libro". -->
 <style>
-#intro{--d:2.8s;--w:min(43vw,34vh,320px);position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:var(--ib);cursor:pointer;animation:i-out calc(var(--d)*.14) calc(var(--d)*.86) ease-out forwards}
+:root{--mesa:url(mesa-movil.webp)}@media(min-aspect-ratio:1/1){:root{--mesa:url(mesa-pc.webp)}}
+#intro{--d:2.8s;--w:min(43vw,34vh,320px);position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#d9a263 var(--mesa) 50% 100%/cover;cursor:pointer;animation:i-out calc(var(--d)*.14) calc(var(--d)*.86) ease-out forwards}
 #intro *{box-sizing:border-box}
 #intro[hidden]{display:none!important}
+#intro.sigue .bk3{animation-name:i-no,i-move}@keyframes i-no{to{}}
+@media(min-aspect-ratio:1/1){#intro{background-position:100% 100%}.mesa{background-position:100% 100%!important}}
 .cam{animation:i-zoom calc(var(--d)*.24) calc(var(--d)*.63) cubic-bezier(.6,0,.7,.6) forwards}
 .bk3{position:relative;width:var(--w);height:calc(var(--w)*1.36);transform-style:preserve-3d;transform:perspective(1500px) scale(1.3);animation:i-in calc(var(--d)*.12) ease-out,i-move calc(var(--d)*.32) calc(var(--d)*.14) cubic-bezier(.45,0,.3,1) forwards}
-.sh{position:absolute;inset:auto 2% -5% 2%;height:8%;border-radius:50%;background:#0003;transform:translateZ(-6px)}
+.sh{position:absolute;inset:3% -7% -5% 3%;border-radius:10px;background:#3a1c0a40;filter:blur(7px);transform:translateZ(-6px)}
 .base,.lf,.fc{position:absolute;inset:0;border-radius:3px 12px 12px 3px}
 .base{background:color-mix(in srgb,var(--red) 72%,#000);inset:-2.5% -3.5% -2.5% 0;transform:translateZ(-5px)}
 .fc{background:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden;padding:13% 12%;box-shadow:inset 14px 0 18px -14px #0005,inset 0 0 0 1px #0000001a}
@@ -102,6 +120,7 @@ const end=()=>I.hidden=true;
 I.onclick=end;I.addEventListener('animationend',e=>{if(e.target===I)end()});
 // Velocidad en segundos, o "no" para entrar sin libro. Se cambia en Ajustes y se recuerda en cada dispositivo.
 let v='2.8';try{v=localStorage.getItem('libro')||v}catch{}
+try{const t=JSON.parse(localStorage.getItem('tapa'));if(t?.n){I.querySelector('strong').textContent=t.n;for(const[k,q]of[['--red',t.a],['--hi',t.b],['--dc',t.l]])if(/^#[0-9a-f]{6}$/i.test(q))I.style.setProperty(k,q)}}catch{}
 window.libro={
   vel(x){if(x){v=x;try{localStorage.setItem('libro',x)}catch{}}return v},
   play(force){if(v==='no'&&!force)return;I.style.setProperty('--d',(v==='no'?2.8:+v||2.8)+'s');I.hidden=true;void I.offsetWidth;I.hidden=false;fit()}
@@ -124,7 +143,7 @@ header label{grid-column:1/-1;font-weight:600}
 header :focus-visible{outline-color:var(--hi)}
 </style>
 <header><div class="in">
-<h1>Nuestras recetas</h1><div class="acts"><button class="b" id="new" disabled>Añadir receta</button><div class="ics"><button class="b w ic" id="bn" title="En casa" aria-label="En casa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="2.500" width="13" height="18" rx="2"/><path d="M5.500 9h13M9 5v1.800M9 11.500v3.500M8 20.500v1.200M16 20.500v1.200"/></svg><span hidden></span></button><button class="b w ic" id="bc" title="La compra" aria-label="La compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h2.700l2.300 11h10.300l2.200-8H6"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg><span hidden></span></button><button class="b w ic" id="inv" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></div>
+<h1><button type="button" id="tit" aria-haspopup="dialog" title="Cambiar de recetario"><span>Nuestras recetas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h1><div class="acts"><button class="b" id="new" disabled>Añadir receta</button><div class="ics"><button class="b w ic" id="bn" title="En casa" aria-label="En casa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="2.500" width="13" height="18" rx="2"/><path d="M5.500 9h13M9 5v1.800M9 11.500v3.500M8 20.500v1.200M16 20.500v1.200"/></svg><span hidden></span></button><button class="b w ic" id="bc" title="La compra" aria-label="La compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h2.700l2.300 11h10.300l2.200-8H6"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg><span hidden></span></button><button class="b w ic" id="inv" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></div>
 <label for="q">Buscar por plato o por ingredientes<input id="q" type="search" autocomplete="off" placeholder="pollo, limón"></label>
 </div></header>
 
@@ -200,7 +219,7 @@ main{padding-bottom:90px}
 <p class="er" id="lr" role="alert" hidden></p>
 <div class="row"><button class="b" id="lb"></button><button class="lk" type="button" id="lm"></button></div>
 <button class="lk" type="button" id="lf">He olvidado la contraseña</button></form>
-<div id="join" class="gate" hidden><h2>Elige vuestro recetario</h2><p>Uno de los dos lo crea y el otro se une con el código.</p>
+<div id="join" class="gate" hidden><h2>Elige vuestro recetario</h2><p>Uno lo crea y los demás se unen con el código.</p>
 <button class="b" id="mk">Crear un recetario</button>
 <section><h3>Tengo un código</h3><form id="jf"><label class="fl" for="jc">Código de invitación<input class="cd" id="jc" autocomplete="off" autocapitalize="characters" placeholder="ABCDE-FGHJK"></label><button class="b">Unirme</button></form></section>
 <p class="er" id="jr" role="alert" hidden></p><button class="lk" type="button" id="jo">Cerrar sesión</button></div>
@@ -291,17 +310,67 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;mar
 <div class="row" id="fa"><button class="b" id="save">Guardar receta</button><button class="b q" type="button" id="cancel">Cancelar</button></div>
 <div id="fd" hidden><p class="er">Hay cambios sin guardar.</p><div class="row"><button class="b" type="button" id="keep">Seguir escribiendo</button><button class="b q" type="button" id="drop">Descartar</button></div></div>
 </form></dialog>
-<dialog id="acc" aria-labelledby="at"><div class="top cab"><h2 id="at">Ajustes</h2><button class="b" id="ax">Cerrar</button></div><div class="body"><div id="cl" hidden><h3>Vuestro recetario</h3>
-<p>Quien se registre con este código verá y añadirá recetas aquí. Dáselo solo a tu pareja.</p>
+<dialog id="es" aria-labelledby="eh"><div class="mesa" aria-hidden="true"></div><div id="ew"><div class="esc"><h2 id="eh">Tus recetarios</h2><button class="ht" id="ei" aria-pressed="false" aria-label="Editar los recetarios" title="Editar los recetarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg></button><button class="ht" id="ex" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="eb"><ul id="el"></ul>
+<div id="ep" hidden></div>
+<button type="button" class="lk" id="ec">Tengo un código de invitación</button></div></div></dialog>
+<style>h1 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;line-height:1.05}h1 svg{width:.62em;height:.62em;margin-inline-start:.22em;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.04em}
+.rab{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:26px}.rab b{font-size:18px}
+#es{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;overflow:auto;background:color-mix(in srgb,var(--sun) 22%,var(--bg))}
+#es{background:#b8966f!important;overflow:hidden!important;--tinta:#2c1a0e}
+#ew{position:relative;height:100%;overflow-y:auto}
+.mesa{position:absolute;inset:0;background:var(--mesa) 50% 100%/cover;pointer-events:none}
+
+#es h2{color:var(--tinta)}#es .esc .ht{color:var(--tinta);background:#fffaf2b8;border-radius:50%;margin-inline-start:8px}#es .ht svg{stroke-width:1.900}#es #ei[aria-pressed=true]{background:var(--tinta);color:#fff}#es #ei[aria-pressed=true] svg{fill:none;stroke:currentColor}.esc h2{margin-inline-end:auto}
+.esc{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:auto;padding:22px max(18px,4vw) 6px}.esc h2{font-size:calc(34px*var(--ts))}.esc .ht svg{fill:none;stroke:currentColor;stroke-width:2}
+#eb{max-width:1000px;margin:auto;padding:14px max(18px,4vw) 40px}
+#el{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,170px),1fr));gap:30px 24px}
+#el li{display:flex;flex-direction:column}#el li:nth-child(odd) .lb{rotate:-2.200deg}#el li:nth-child(even) .lb{rotate:1.800deg}#el li:nth-child(3n) .lb{rotate:-.8deg}
+.lb{position:relative;border:0;width:min(100%,190px);margin:auto auto 0;aspect-ratio:1/1.32;border-radius:4px 13px 13px 4px;padding:14% 9% 12% 19%;display:flex;flex-direction:column;justify-content:space-between;text-align:start;color:var(--b);background:linear-gradient(90deg,color-mix(in srgb,var(--a) 72%,#000) 0 9%,var(--a) 9%);transition:transform .2s}
+.lb{background:linear-gradient(105deg,#ffffff2e,transparent 38%,#0000001f),linear-gradient(90deg,color-mix(in srgb,var(--a) 74%,#000) 0 7.5%,color-mix(in srgb,var(--a) 58%,#000) 8.5%,var(--a) 10.5%);box-shadow:inset 0 0 0 1px #0000001f,2px 3px 0 #f4ecdc,3px 4px 1px #b7a78c,6px 9px 9px #2a140859,16px 24px 30px #2a14084d}.lb:hover{transform:translateY(-6px)}.lb strong{font:var(--tw) calc(24px*var(--ts))/1.05 var(--ft),system-ui,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.lb small{font-size:14px;line-height:1.3}
+.lb em{position:absolute;top:-7px;inset-inline-end:7%;width:15px;height:30px;background:var(--e);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.nu{background:#fffaf29c;color:var(--tinta);border:2px dashed #2c1a0e80;border-radius:12px;box-shadow:none;align-items:center;justify-content:center;gap:8px;padding:10%;text-align:center;font-weight:600}.nu i{font:300 44px/1 system-ui}
+.mas{display:none;position:absolute;z-index:2;top:-12px;inset-inline-end:-4px;width:44px;min-height:44px;border:0;border-radius:50%;background:#fffaf2;color:#2c1a0e;box-shadow:0 3px 8px #2a140866;place-items:center;padding:0}.mas svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linejoin:round}.edi .mas{display:grid}.edi .lb em{display:none}.edi li:has(.nu),.edi #ec{visibility:hidden}#el li{position:relative;max-width:210px}
+#ec{background:#fffaf2d9;color:var(--tinta);text-decoration:none;font-weight:600;padding:8px 18px;border-radius:99px}
+#ep{background:var(--bg);box-shadow:8px 14px 28px #2a140873;border-radius:18px;padding:20px;margin-bottom:18px;max-width:520px}#ep h3{font-size:21px;margin:0 0 10px}#ep p{margin:0 0 14px}
+#eb{padding-bottom:min(40vh,340px)!important}
+.op.po{grid-template-columns:repeat(4,minmax(0,1fr))}.op.po label{min-height:0;padding:8px 2px}.op.po i{width:30px;height:39px;border-radius:3px 7px 7px 3px;box-shadow:inset 6px 0 0 #0003,inset 0 0 0 1px #0002}
+
+/* libros: misma tapa que la animación, medidas relativas a su ancho */
+#el .lb:not(.nu){container-type:inline-size;aspect-ratio:1/1.38;padding:0;border-radius:3px 12px 12px 3px;display:block}
+.in2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7cqw;padding:8cqw 8cqw 8cqw 16cqw;text-align:center}
+.in2::after{content:"";position:absolute;inset:5cqw 6cqw 5cqw 14cqw;border:max(1.500px,.9cqw) solid var(--l);border-radius:4cqw}
+.in2 svg{width:50cqw;padding:5cqw;border-radius:50%;background:var(--l);box-sizing:border-box}
+#el .lb .in2 strong{font:var(--tw) calc(14cqw*var(--ts))/1 var(--ft),system-ui,sans-serif;text-align:center;-webkit-line-clamp:3;max-width:100%}
+.vuela{position:fixed!important;margin:0!important;rotate:none!important;z-index:5;transform-origin:0 0;container-type:inline-size;border:0;border-radius:3px 12px 12px 3px;color:var(--b)}.vuela .in2 strong{font:var(--tw) calc(14cqw*var(--ts))/1 var(--ft),system-ui,sans-serif;overflow-wrap:anywhere}
+.vuela{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 72%,#000) 0 8%,var(--a) 8%);box-shadow:4px 8px 14px #2a140866}
+/* recetario abierto */
+#el li.ab{grid-column:1/-1;max-width:480px;width:100%;margin-inline:0;perspective:1400px;padding-bottom:4px}
+.oa{position:relative;display:block;width:100%;aspect-ratio:1.46;border:0;background:none;padding:0;color:#3b2415;transform-style:preserve-3d;transition:transform .2s;rotate:-1deg}.oa:hover{transform:translateY(-3px)}
+.oa::before{content:"";position:absolute;inset:3% 0 -3% 1.500%;border-radius:12px;background:#2a140870;filter:blur(9px)}
+.me{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d}.iz{left:0;transform-origin:100% 50%}.dc{right:0}
+.me>span{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cu{background:var(--a)}.iz .cu{border-radius:12px 0 0 12px}.dc .cu{border-radius:0 12px 12px 0}
+.hj{inset:3.500% 0 3.500% 5%!important;padding:9% 9% 7%;display:flex;flex-direction:column;text-align:start;background:linear-gradient(90deg,#fffaf0 70%,#e9dcc4);border-radius:7px 0 0 7px;box-shadow:-2px 0 0 #efe4cf,-4px 0 0 #d9c9ab}
+.dc .hj{inset:3.500% 5% 3.500% 0!important;background:linear-gradient(270deg,#fffaf0 70%,#e4d5ba);border-radius:0 7px 7px 0;box-shadow:2px 0 0 #efe4cf,4px 0 0 #d9c9ab}
+.hj strong{font:var(--tw) calc(clamp(22px,6.4vw,31px)*var(--ts))/1.02 var(--ft),system-ui,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hj small{font-size:14px;line-height:1.35;margin-top:auto}
+.hj p{display:flex;align-items:center;gap:7px;margin:0;padding:5px 0;border-bottom:1.500px solid #e6d8bd;font-size:14px;line-height:1.15}.hj p svg{width:27px;flex:none}.hj p span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oa em{position:absolute;z-index:2;top:-2%;left:calc(50% - 7px);width:14px;height:34%;background:#d9435f;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.fr{transform:rotateY(180deg);border-radius:3px 12px 12px 3px;container-type:inline-size;color:var(--b);background:linear-gradient(90deg,color-mix(in srgb,var(--a) 72%,#000) 0 8%,var(--a) 8%)}.fr .in2 strong{font:var(--tw) calc(14cqw*var(--ts))/1 var(--ft),system-ui,sans-serif;display:block;overflow:visible}
+.cierra .iz{transform:rotateY(180deg);transition:transform .5s cubic-bezier(.5,0,.4,1)}.cierra em{opacity:0;transition:opacity .15s}.cierra::before{opacity:0;transition:opacity .3s}
+.sale .esc,.sale #el li,.sale #ec{opacity:0;transition:opacity .22s .44s}
+#el li.ab .mas{top:-14px}
+</style>
+<dialog id="acc" aria-labelledby="at"><div class="top cab"><h2 id="at">Ajustes</h2><button class="b" id="ax">Cerrar</button></div><div class="body"><h3>Recetario abierto</h3><div class="rab"><b id="ran"></b><button class="b q" id="sal">Salir a la mesa</button></div><div id="cl" hidden><h3>Invitar</h3>
+<p>Quien se registre con este código verá y añadirá recetas aquí. Dáselo solo a quien quieras invitar.</p>
 <p id="code"></p>
 <div class="row"><button class="b" id="share">Enviar invitación</button></div>
-<details id="ot"><summary>Unirme a otro recetario</summary><p>Verás las recetas del otro. Las de este no se pasan: para volver, guarda el código de arriba.</p>
-<form id="af"><label class="fl" for="ac">Código de invitación<input class="cd" id="ac" autocomplete="off" autocapitalize="characters"></label><button class="b q">Unirme</button></form></details>
 <p class="er" id="ar" role="alert" hidden></p>
-</div><h3 id="h-fondo">Color de fondo</h3><div class="op" id="o-fondo" role="radiogroup" aria-labelledby="h-fondo"></div>
-<h3 id="h-boton">Color de los botones</h3><div class="op" id="o-boton" role="radiogroup" aria-labelledby="h-boton"></div>
-<h3 id="h-letra">Letra</h3><div class="op" id="o-letra" role="radiogroup" aria-labelledby="h-letra"></div>
-<h3 id="h-tema">Tema</h3><div class="seg s3" id="o-tema" role="radiogroup" aria-labelledby="h-tema"></div>
+</div><h3>Aspecto</h3><details class="aj" name="aj"><summary><span id="h-po">Color de la portada</span><span class="ac" id="c-po"></span></summary><div class="op po" id="o-po" role="radiogroup" aria-labelledby="h-po"></div></details><details class="aj" name="aj"><summary><span id="h-fondo">Color de fondo</span><span class="ac" id="c-fondo"></span></summary><div class="op" id="o-fondo" role="radiogroup" aria-labelledby="h-fondo"></div></details>
+<details class="aj" name="aj"><summary><span id="h-boton">Color de botones</span><span class="ac" id="c-boton"></span></summary><div class="op" id="o-boton" role="radiogroup" aria-labelledby="h-boton"></div></details>
+<details class="aj" name="aj"><summary><span id="h-letra">Tipo de letra</span><span class="ac" id="c-letra"></span></summary><div class="op" id="o-letra" role="radiogroup" aria-labelledby="h-letra"></div></details>
+<h3 id="h-tema" style="margin-top:24px">Tema</h3><div class="seg s3" id="o-tema" role="radiogroup" aria-labelledby="h-tema"></div>
 <h3 id="lh">Libro al abrir la app</h3>
 <div class="seg" role="radiogroup" aria-labelledby="lh"><label><input type="radio" name="libro" id="v-r" value="2">Rápido</label><label><input type="radio" name="libro" id="v-n" value="2.8">Normal</label><label><input type="radio" name="libro" id="v-l" value="4">Lento</label><label><input type="radio" name="libro" id="v-x" value="no">Sin libro</label></div>
 <p id="lv">Estos ajustes se guardan solo en este dispositivo: cada uno puede tener los suyos.</p>
@@ -310,9 +379,12 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;mar
 <style>#code{font:700 clamp(28px,8vw,38px)/1.1 var(--fb),system-ui,sans-serif;letter-spacing:.06em;margin:0 0 16px;user-select:all}#acc p{margin-top:0}#code+div{margin-bottom:22px}
 #cl{margin-bottom:26px}#lv{color:var(--soft);font-size:14px}#cu{border-top:1.5px solid var(--line);margin-top:22px;padding-top:16px}
 .cab{position:sticky;top:0;z-index:2;background:var(--red);color:var(--hi);padding-block:14px}.cab h2{margin-inline-end:auto}
-.op{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}#o-fondo,#o-letra{grid-template-columns:repeat(3,minmax(0,1fr))}
-.op label{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:74px;padding:8px 3px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;line-height:1.15;text-align:center}
-.op i{width:min(80%,58px);height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px #0002}.op b{display:grid;place-items:center;height:30px}
+.op{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}#o-letra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aj{border-block:0!important;border-bottom:1.5px solid var(--line)!important;margin:0!important;padding:0!important}.aj summary{gap:12px;min-height:54px;list-style:none}.aj summary::-webkit-details-marker{display:none}
+.aj summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 5px 0 0;flex:none;transition:rotate .2s}.aj[open] summary::after{content:"";rotate:225deg;margin-top:4px}
+.ac{margin-inline-start:auto;display:flex;align-items:center;gap:9px;font-weight:400;color:var(--soft);line-height:1}.ac i{width:30px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px #0002}.aj .op{margin:4px 0 18px}
+.op label{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:74px;padding:8px 1px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;line-height:1.15;text-align:center}
+.op i{width:min(72%,48px);height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px #0002}.op b{display:grid;place-items:center;height:30px}
 .op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .op label:has(:checked){box-shadow:inset 0 0 0 3px var(--ink);font-weight:600}.op label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px}
@@ -616,7 +688,7 @@ function watch(abre){
   otra(cn,l=>casa=l);otra(cc,l=>compra=l);
 }
 function unwatch(){
-  stop?.();stop=null;clearTimeout(late);col=null;rec=[];mios=[];ready=false;type=mom=null;fav=false;$('tm').value='';casa=[];compra=[];cn=cc=null;$('tools').hidden=$('old').hidden=true;antes=null;for(const x of['pk','nd','cd','ac'])coc=null,alarmas=[],listaT();for(const x of['ac'])$(x).close();$('q').value='';
+  stop?.();stop=null;clearTimeout(late);col=null;rec=[];mios=[];ready=false;type=mom=null;fav=false;$('tm').value='';casa=[];compra=[];cn=cc=null;$('tools').hidden=$('old').hidden=true;antes=null;coc=null;for(const x of['pk','nd','cd','ac'])$(x).close();$('q').value='';
   $('new').disabled=true;$('list').innerHTML='';$('count').textContent='';$('clear').hidden=true;$('msg').hidden=true;warn('');
   $('types').classList.remove('on');for(const b of $('types').children)b.setAttribute('aria-pressed',false);
   $('view').close();$('ed').close();$('acc').close();$('cl').hidden=$('cu').hidden=true;
@@ -631,7 +703,7 @@ function local(K){
     onSnapshot(g){f=g;fire();return()=>f=null}};
 }
 // ---------- Cuentas y recetario compartido ----------
-// usuarios/{uid} = {recetario}; recetarios/{código} = {miembros:[uid]}; recetarios/{código}/recetas/{id}
+// usuarios/{uid} = {recetario: el abierto, recetarios: todos}; recetarios/{código} = {miembros:[uid], nombre, portada}; recetarios/{código}/recetas/{id}
 const off=on=>document.body.classList.toggle('off',on);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(n=>ABC[n%32]).join('');
@@ -671,47 +743,145 @@ async function remote(){
   // El último recetario se recuerda para abrirlo al instante, también sin conexión.
   const recuerda=(u,k)=>{try{localStorage.setItem('recetario-'+u,k)}catch{}};
   const ultimo=u=>{try{return clean(localStorage.getItem('recetario-'+u))}catch{return null}};
-  function open(k){code=k;turn++;unwatch();off(false);$('join').hidden=true;$('cl').hidden=$('cu').hidden=false;$('code').textContent=pretty(k);$('who').textContent='Has entrado como '+auth.currentUser.email;watch(n=>store(k,n))}
-  async function go(k,create,box){
-    if(working)return;if(!navigator.onLine){err(box,'Para esto hace falta conexión.');return}if(!k){err(box,'El código tiene 10 letras y números. Revísalo.');return}
-    working=true;err(box);const me=auth.currentUser.uid;
-    try{const ref=F.doc(db,'recetarios',k);
-      await(create?F.setDoc(ref,{miembros:[me]}):F.updateDoc(ref,{miembros:F.arrayUnion(me)}));
-      await F.setDoc(F.doc(db,'usuarios',me),{recetario:k});recuerda(me,k);
-      invited=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-      $('ac').value=$('jc').value='';$('ot').open=false;open(k);if(create)$('acc').showModal();else toast('Ya estás en el recetario');
-    }catch(x){err(box,net(x)||(/permission-denied|not-found/.test(x?.code)?(create?'Firebase no lo permite. Comprueba que has publicado las reglas de Firestore.':'No hay ningún recetario con ese código, o ya está completo.'):'No se ha podido completar. Vuelve a intentarlo.'))}
-    working=false}
-  $('mk').onclick=()=>go(newCode(),true,'jr');
-  $('jf').onsubmit=e=>{e.preventDefault();go(clean($('jc').value),false,'jr')};
-  $('af').onsubmit=e=>{e.preventDefault();go(clean($('ac').value),false,'ar')};
-  function askOther(){err('ar');$('ot').open=true;$('ac').value=pretty(invited);if(!$('acc').open)$('acc').showModal()}
-  addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(!c)return;invited=c;if(!auth.currentUser)mode(true);else if(!code)$('jc').value=pretty(c);else if(c!==code)askOther()});
+  function open(k){code=ahora=k;turn++;unwatch();off(false);$('join').hidden=true;$('cl').hidden=$('cu').hidden=false;$('code').textContent=pretty(k);$('who').textContent='Has entrado como '+auth.currentUser.email;recuerda(auth.currentUser.uid,k);sigue([k]);watch(n=>store(k,n));rotula()}
+  // Nombre, portada y personas de cada recetario, siempre al día.
+  let subs=new Map();
+  const guardados=u=>{try{return JSON.parse(localStorage.getItem('libros-'+u))||[]}catch{return[]}};
+  const anota=()=>{const u=auth.currentUser?.uid;if(u)try{localStorage.setItem('libros-'+u,JSON.stringify(libros.map(({id,n,c,g})=>({id,n,c,g}))))}catch{}};
+  function sigue(ks){for(const k of ks){if(subs.has(k))continue;
+    if(!libros.some(b=>b.id===k)){const v=guardados(auth.currentUser.uid).find(b=>b.id===k);libros.push({id:k,n:v?.n||'Nuestras recetas',c:v?.c||'olivar',g:v?.g||1,k:0})}
+    subs.set(k,F.onSnapshot(F.doc(db,'recetarios',k),d=>{const x=libros.find(b=>b.id===k);if(!x||!d.exists())return;const v=d.data();x.n=String(v.nombre||'Nuestras recetas');x.c=v.portada||'olivar';x.g=arr(v.miembros).length||1;anota();refresca()},()=>{}))}}
+  function suelta(k){subs.get(k)?.();subs.delete(k)}
+  function sueltaTodo(){for(const f of subs.values())f();subs.clear();libros=[];ahora=null;$('es').close()}
+  const mio=()=>F.doc(db,'usuarios',auth.currentUser.uid);
+  // Lo que necesita respuesta del servidor no espera para siempre.
+  const pronto=p=>Promise.race([p,new Promise((_,m)=>setTimeout(()=>m({code:'unavailable'}),15000))]);
+  const red=()=>{if(!navigator.onLine)throw{aviso:'Para esto hace falta conexión.'}};
+  const REGLAS='Firebase no lo permite. Comprueba que has publicado las últimas reglas de Firestore.';
+  async function crea(n,c){red();const k=newCode(),me=auth.currentUser.uid;
+    try{await pronto(F.setDoc(F.doc(db,'recetarios',k),{miembros:[me],nombre:n,portada:c}))}catch(x){throw{aviso:x?.code==='permission-denied'?REGLAS:net(x)||'No se ha podido crear. Vuelve a intentarlo.'}}
+    await pronto(F.setDoc(mio(),{recetarios:F.arrayUnion(...libros.map(b=>b.id),k)},{merge:true}));libros.push({id:k,n,c,g:1,k:0});sigue([k]);return k}
+  async function une(t){const k=clean(t);if(!k)throw{aviso:'El código tiene 10 letras y números. Revísalo.'};if(libros.some(b=>b.id===k))return k;red();
+    try{await pronto(F.updateDoc(F.doc(db,'recetarios',k),{miembros:F.arrayUnion(auth.currentUser.uid)}))}catch(x){throw{aviso:/permission-denied|not-found/.test(x?.code)?'No hay ningún recetario con ese código, o ya está completo.':net(x)||'No se ha podido completar. Vuelve a intentarlo.'}}
+    await pronto(F.setDoc(mio(),{recetarios:F.arrayUnion(...libros.map(b=>b.id),k)},{merge:true}));
+    try{const d=await pronto(F.getDoc(F.doc(db,'recetarios',k))),v=d.data()||{};libros.push({id:k,n:v.nombre||'Nuestras recetas',c:v.portada||'olivar',g:arr(v.miembros).length||1,k:0})}catch{}
+    sigue([k]);return k}
+  async function deja(x){red();const ref=F.doc(db,'recetarios',x.id),me=auth.currentUser.uid;
+    const d=await pronto(F.getDocFromServer(ref)); // se mira en el servidor cuánta gente queda antes de borrar nada
+    if(d.exists()){
+      if(arr(d.data().miembros).length>1){try{await pronto(F.updateDoc(ref,{miembros:F.arrayRemove(me)}))}catch(e){throw e?.code==='permission-denied'?{aviso:REGLAS}:e}}
+      else{suelta(x.id);if(x.id===ahora){unwatch()}
+        for(const n of['compra','nevera','recetas']){const l=await pronto(F.getDocs(F.collection(db,'recetarios',x.id,n)));for(const q of l.docs)await pronto(F.deleteDoc(q.ref))}
+        await pronto(F.deleteDoc(ref))}}
+    suelta(x.id);const otro=libros.find(b=>b.id!==x.id)?.id||null;
+    await pronto(F.setDoc(mio(),{recetarios:F.arrayRemove(x.id),...(x.id===ahora?{recetario:otro}:{})},{merge:true}));
+    if(x.id===ahora){code=null;try{otro?recuerda(me,otro):localStorage.removeItem('recetario-'+me)}catch{}}}
+  B={abre(k){open(k);envia(F.setDoc(mio(),{recetario:k},{merge:true})).catch(()=>{})},crea,une,deja,guarda:(x,d)=>envia(F.updateDoc(F.doc(db,'recetarios',x.id),d))};
+  async function go(f,box){if(working)return;working=true;err(box);
+    try{const k=await f();invited=null;limpia();$('jc').value='';B.abre(k);return true}catch(x){err(box,x?.aviso||net(x)||'No se ha podido completar. Vuelve a intentarlo.')}finally{working=false}}
+  const limpia=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+  $('mk').onclick=async()=>{if(await go(()=>crea('Nuestras recetas','olivar'),'jr'))$('acc').showModal()};
+  $('jf').onsubmit=async e=>{e.preventDefault();if(await go(()=>une($('jc').value),'jr'))toast('Ya estás en el recetario')};
+  function askOther(){const k=invited;invited=null;limpia();if(libros.some(b=>b.id===k)){abrir(k);return}sacar();conCodigo(pretty(k))}
+  addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(!c)return;invited=c;if(!auth.currentUser)mode(true);else if(!code)$('jc').value=pretty(c);else askOther()});
 
-  U.onAuthStateChanged(auth,async u=>{turn++;code=null;unwatch();off(true);$('join').hidden=true;$('login').hidden=!!u;
+  U.onAuthStateChanged(auth,async u=>{turn++;code=null;sueltaTodo();unwatch();off(true);$('join').hidden=true;$('login').hidden=!!u;
     if(!u){mode(reg);return}
-    say('Abriendo el recetario','Un momento.');const u0=ultimo(u.uid);if(u0){open(u0);if(invited&&invited!==u0)askOther()}const t2=turn;
-    try{const d=await F.getDoc(F.doc(db,'usuarios',u.uid));if(t2!==turn)return;const k=d.exists()&&clean(d.data().recetario);if(k)recuerda(u.uid,k);if(u0&&(k===u0||!k))return;$('msg').hidden=true;
-      if(k){open(k);if(invited&&invited!==k)askOther()}
+    say('Abriendo el recetario','Un momento.');const u0=ultimo(u.uid);if(u0){open(u0);if(invited)askOther()}const t2=turn;
+    try{const d=await F.getDoc(F.doc(db,'usuarios',u.uid));if(t2!==turn)return;const v=d.exists()?d.data():{},ks=[...new Set([v.recetario,...arr(v.recetarios)].map(x=>x&&clean(x)).filter(Boolean))],k=clean(v.recetario||'')||ks[0];sigue(ks);refresca();if(u0&&(k===u0||!k))return;$('msg').hidden=true;
+      if(k){open(k);if(invited)askOther()}
       else{err('jr');$('jc').value=invited?pretty(invited):'';$('join').hidden=false}
     }catch(x){if(!u0&&t2===turn){const bad=x?.code==='permission-denied';say('No se puede abrir el recetario',bad?'Comprueba que has publicado las reglas de Firestore.':'Comprueba la conexión y vuelve a cargar la página.')}}});
   $('out').onclick=$('jo').onclick=()=>{reg=false;U.signOut(auth)};
-  $('share').onclick=async()=>{const url=location.origin+location.pathname+'#'+code,text=`Únete a nuestro recetario. Código: ${pretty(code)}`;
+  $('share').onclick=async()=>{const url=location.origin+location.pathname+'#'+code,text=`Únete a nuestro recetario «${libros.find(b=>b.id===code)?.n||'Nuestras recetas'}». Código: ${pretty(code)}`;
     try{if(navigator.share)await navigator.share({title:'Nuestras recetas',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);$('share').textContent='Invitación copiada';setTimeout(()=>$('share').textContent='Enviar invitación',2500)}}
     catch(x){if(x?.name!=='AbortError')err('ar','No se ha podido copiar. Copia el código a mano.')}};
 }
-$('inv').onclick=()=>{err('ar');for(const x of document.getElementsByName('libro'))x.checked=x.value===libro.vel();$('acc').showModal()};
+$('inv').onclick=()=>{err('ar');for(const d of document.querySelectorAll('.aj'))d.open=false;for(const x of document.getElementsByName('libro'))x.checked=x.value===libro.vel();$('acc').showModal()};
 $('ax').onclick=()=>$('acc').close();
 const muestra={fondo:o=>`<i style="background:${o[1]}"></i>`,boton:o=>`<i style="background:${o[1]}"></i>`,letra:o=>`<b style="font:${o[3]} ${Math.round(22*o[4])}px/1 '${o[1]}'">Lasaña</b>`,tema:()=>''};
 for(const k in OPC){$('o-'+k).innerHTML=Object.entries(OPC[k]).map(([id,o])=>`<label><input type="radio" name="a-${k}" id="a-${k}-${id}" value="${id}">${muestra[k](o)}${o[0]}</label>`).join('');
   $('o-'+k).onchange=e=>{aspecto[k]=e.target.value;guardar()}}
-function guardar(){pintar();for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;try{localStorage.setItem('aspecto',JSON.stringify(aspecto))}catch{}}
+const actual=()=>{for(const k of['fondo','boton'])$('c-'+k).innerHTML=`<i style="background:${COLORES[aspecto[k]][1]}"></i>${COLORES[aspecto[k]][0]}`;$('c-letra').textContent=LETRAS[aspecto.letra][0]};
+function guardar(){pintar();rotula();actual();for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;try{localStorage.setItem('aspecto',JSON.stringify(aspecto))}catch{}}
 for(const k in OPC)$(`a-${k}-${aspecto[k]}`).checked=true;
+actual();
+for(const d of document.querySelectorAll('.aj'))d.addEventListener('toggle',()=>{if(d.open)for(const o of document.querySelectorAll('.aj'))if(o!==d)o.open=false});
 $('ini').onclick=()=>{Object.assign(aspecto,INICIAL);guardar();libro.vel('2.8');$('v-n').checked=true};
 for(const x of document.getElementsByName('libro'))x.onchange=()=>libro.vel(x.value);
 $('see').onclick=()=>{$('acc').close();libro.play(true)};
 let ask2;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask2=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{const e=ask2;ask2=null;$('inst').hidden=true;await e?.prompt()};
+// ---------- Varios recetarios ----------
+// Cada libro: id (código), n (nombre), c (portada), g (personas), k (recetas, solo del abierto).
+let libros=[],ahora=null,B=null;
+const PORT=COLORES,DISCO=x=>['mantequilla','amarillo','dorado'].includes(x.c)?'#f3a0b5':'#ffd447';
+const piel=x=>Object.hasOwn(PORT,x.c)?PORT[x.c]:PORT.olivar;
+const nuevoC=()=>['lila','rosa','melocoton','celeste','menta'].concat(Object.keys(PORT)).find(k=>!libros.some(b=>b.c===k))||'rosa';
+const tapas=(x,n)=>Object.entries(PORT).map(([k,o])=>`<label><input type="radio" name="${n}" value="${k}"${x.c===k?' checked':''}><i style="background:${o[1]}"></i>${o[0]}</label>`).join('');
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+function rotula(){const x=libros.find(b=>b.id===ahora);if(!x)return;$('tit').firstChild.textContent=$('ran').textContent=x.n;$('o-po').innerHTML=tapas(x,'tapa');$('c-po').innerHTML=`<i style="background:${piel(x)[1]}"></i>${piel(x)[0]}`;rotulaPara(x)}
+function rotulaPara(x){document.querySelector('#intro strong').textContent=x.n;
+  // La tapa de la animación lleva el color de este libro.
+  if(x.id===ahora)try{localStorage.setItem('tapa',JSON.stringify({n:x.n,a:piel(x)[1],b:piel(x)[2],l:DISCO(x)}))}catch{}
+  const c=piel(x),b=COLORES[aspecto.boton],a=luz(c[1]),y=luz(b[1]),ig=(Math.max(a,y)+.05)/(Math.min(a,y)+.05)<1.5,I=$('intro').style;
+  I.setProperty('--red',c[1]);I.setProperty('--hi',c[2]);I.setProperty('--ib',ig?(a>.4?'#fff6ea':'#f3cdca'):b[1]);I.setProperty('--dc',DISCO(x));}
+async function pinta(x,c){const a=x.c;x.c=c;rotula();try{await B.guarda(x,{portada:c})}catch(e){x.c=a;rotula();toast(why(e))}}
+$('o-po').onchange=e=>{const x=libros.find(b=>b.id===ahora);pinta(x,e.target.value);$('o-po').querySelector(':checked')?.focus()};
+const BOWL=`<svg viewBox="0 0 64 64"><path d="M12 34c0-14 9-21 20-21s20 7 20 21z" fill="#f29a1f"/><path d="M17 33c0-10 6-15 15-15M24 33c0-6 4-9 10-9s13 3 13 9M33 33c0-3 6-4 8 0" fill="none" stroke="#fff0b8" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="14" r="6" fill="#c92a1b"/><path d="M6 34h52c0 14-10 22-26 22S6 48 6 34z" fill="#fff"/><path d="M40 55c11-3 18-10 18-21h-8c0 10-4 17-10 21z" fill="#0002"/></svg>`;
+const colorL=b=>{const c=piel(b);return`--a:${c[1]};--b:${c[2]};--l:${DISCO(b)}`};
+const tapa=b=>`<span class="in2">${BOWL}<strong>${esc(b.n)}</strong></span>`;
+const calma=()=>libro.vel()==='no'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+function estante(){
+  const x=libros.find(b=>b.id===ahora);if(x&&ready)x.k=rec.length;
+  const lap='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg>',ed=b=>`<button type="button" class="mas" data-op="${b.id}" aria-label="Editar ${esc(b.n)}">${lap}</button>`,dat=b=>`${pl(b.k,'receta','recetas')}<br>${b.g===1?'Solo tú':pl(b.g,'persona','personas')}`;
+  $('el').innerHTML=[...libros].sort((a,b)=>(b.id===ahora)-(a.id===ahora)).map(b=>b.id!==ahora?`<li>${ed(b)}<button type="button" class="lb" data-ab="${b.id}" aria-label="Abrir ${esc(b.n)}" style="${colorL(b)}">${tapa(b)}</button></li>`
+    :`<li class="ab">${ed(b)}<button type="button" class="oa" data-ab="${b.id}" aria-label="Volver a ${esc(b.n)}" style="${colorL(b)}"><span class="me dc"><span class="cu"></span><span class="hj">${[...rec].sort((x,y)=>(dias(x)??1e9)-(dias(y)??1e9)).slice(0,4).map(q=>`<p>${typesOf(q)[0].svg}<span>${esc(q.nombre)}</span></p>`).join('')||'<small style="margin:auto 0">Aún no hay recetas</small>'}</span></span><span class="me iz"><span class="cu"></span><span class="hj"><strong>${esc(b.n)}</strong><small>${dat(b)}</small></span><span class="fr" aria-hidden="true">${tapa(b)}</span></span><em></em></button></li>`).join('')+'<li><button type="button" class="lb nu" data-nu><i>+</i>Crear uno nuevo</button></li>';
+  $('ex').hidden=!ahora;$('ep').hidden=true}
+function editar(on){$('es').classList.toggle('edi',on);$('ei').setAttribute('aria-pressed',on);$('eh').textContent=on?'Editar':'Tus recetarios';$('ep').hidden=true}
+$('ei').onclick=()=>editar(!$('es').classList.contains('edi'));
+function sacar(){editar(false);estante();$('acc').close();if(!$('es').open){$('es').showModal();if(!calma())$('el').querySelector('.oa')?.animate([{transform:'scale(1.7)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)'})}$('ew').scrollTop=0}
+let mueve=false;
+function refresca(){const x=libros.find(b=>b.id===ahora);if(x)rotula();if($('es').open&&!mueve&&$('ep').hidden)estante()}
+function pasar(id,sigue){const mismo=id===ahora;ahora=id;$('es').close();$('es').classList.remove('sale');if(!mismo)B.abre(id);rotula();$('intro').classList.toggle('sigue',!!sigue);if(!mismo)libro.play()}
+async function abrir(id){
+  if(mueve)return;editar(false);const b=libros.find(x=>x.id===id),viejo=$('el').querySelector('.oa'),btn=$('el').querySelector(`[data-ab="${id}"]`);
+  if(calma()){pasar(id);return}
+  mueve=true;
+  try{
+    if(id===ahora){ // volver al mismo: el libro abierto se acerca
+      $('es').classList.add('sale');viejo.parentElement.style.opacity=1;
+      await viejo.animate([{transform:'none',opacity:1},{transform:'scale(1.25)',opacity:1,offset:.55},{transform:'scale(2.4)',opacity:0}],{duration:480,easing:'ease-in'}).finished;pasar(id);return}
+    // el abierto se cierra, el elegido vuela al centro y se abre allí
+    const I=$('intro'),k=I.querySelector('.l1 .fc');rotulaPara(b);I.classList.add('sigue');I.style.visibility='hidden';I.hidden=false;const m=k.getBoundingClientRect();I.hidden=true;I.style.visibility='';
+    const f=document.createElement('div');f.className='vuela';f.style.cssText=colorL(b)+`;width:${m.width}px;height:${m.height}px;left:${m.left}px;top:${m.top}px`;f.innerHTML=tapa(b);
+    let o=btn?.getBoundingClientRect();if(!o||!o.width)o={left:m.left,top:innerHeight+20,width:m.width};
+    if(btn)btn.style.visibility='hidden';$('es').append(f);viejo?.classList.add('cierra');$('es').classList.add('sale');
+    const e=o.width/m.width;
+    await f.animate([{transform:`translate(${o.left-m.left}px,${o.top-m.top}px) scale(${e})`},{transform:`translate(${(o.left-m.left)*.9}px,${(o.top-m.top)*.9-14}px) scale(${e*1.06})`,offset:.3},{transform:'none'}],{duration:760,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'}).finished;
+    pasar(id,true);f.remove();
+  }catch{pasar(id)}finally{mueve=false;document.querySelectorAll('.vuela').forEach(x=>x.remove())}
+}
+function panel(h){$('ep').innerHTML=h;$('ep').hidden=false;$('ep').scrollIntoView({block:'nearest'});$('ep').querySelector('input')?.focus()}
+const campo=(l,v,b)=>`<form><label class="fl" for="en">${l}<input id="en" maxlength="40" autocomplete="off" value="${esc(v)}"></label><div class="row"><button class="b">${b}</button><button type="button" class="b q" data-no>Cancelar</button></div><p class="er" id="pe" role="alert" style="margin:12px 0 0" hidden></p></form>`;
+let haz=null;
+$('tit').onclick=$('sal').onclick=sacar;$('ex').onclick=()=>$('es').close();
+$('es').addEventListener('cancel',e=>{if(!ahora)e.preventDefault()});
+function conCodigo(v=''){panel('<h3>Unirte a otro recetario</h3>'+campo('Código de invitación',v,'Unirme')+'<p style="margin:14px 0 0;font-size:14px">Solo hace falta la primera vez. Después se queda en tu mesa.</p>');$('en').classList.add('cd');haz=async v=>abrir(await B.une(v))}
+$('ec').onclick=()=>conCodigo();
+$('el').onclick=e=>{const a=e.target.closest('[data-ab]'),o=e.target.closest('[data-op]')||($('es').classList.contains('edi')&&a?.parentElement.querySelector('[data-op]'));
+  if(a&&!o){abrir(a.dataset.ab);return}
+  if(e.target.closest('[data-nu]')){panel('<h3>Recetario nuevo</h3>'+campo('¿Cómo se llama?','','Crear'));haz=async v=>abrir(await B.crea(v,nuevoC()));return}
+  if(o){const x=libros.find(b=>b.id===o.dataset.op);panel(`<h3>${esc(x.n)}</h3>${campo('Nombre',x.n,'Cambiar nombre')}<h3 style="margin-top:20px">Portada</h3><div class="op po" data-po>${tapas(x,'tapa2')}</div><p style="margin:6px 0 0"><button type="button" class="lk" data-de>Dejar este recetario</button></p>`);haz=async v=>{const a=x.n;x.n=v;try{await B.guarda(x,{nombre:v})}catch(e){x.n=a;throw e}rotula();estante()};
+    $('ep').querySelector('[data-po]').onchange=e=>{pinta(x,e.target.value);const h=$('el').querySelector(`[data-ab="${x.id}"]`);h.style.cssText=colorL(x)};
+    $('ep').querySelector('[data-de]').onclick=()=>{panel(`<h3>¿Dejar «${esc(x.n)}»?</h3><p>${x.g===1?'Eres la única persona: se borrarán todas sus recetas, sin poder recuperarlas.':'Desaparece de tu estantería. Los demás lo conservan con todas sus recetas y pueden volver a invitarte.'}</p><div class="row"><button type="button" class="b" data-si>Dejarlo</button><button type="button" class="b q" data-no>Cancelar</button></div>`);
+      const si=$('ep').querySelector('[data-si]');si.onclick=async()=>{si.disabled=true;si.textContent='Un momento…';try{await B.deja(x);libros=libros.filter(b=>b.id!==x.id);if(x.id===ahora){ahora=null;unwatch()}editar(false);estante()}catch(e){si.disabled=false;si.textContent='Dejarlo';const p=document.createElement('p');p.className='er';p.textContent=e?.aviso||why(e);$('ep').append(p)}}}}};
+$('ep').addEventListener('submit',async e=>{e.preventDefault();const v=$('en').value.trim(),q=$('ep').querySelector('.b');if(!v){$('en').focus();return}if(q.disabled)return;
+  q.disabled=true;err('pe');try{await haz(v)}catch(x){if($('pe'))err('pe',x?.aviso||why(x))}q.disabled=false});
+$('ep').addEventListener('click',e=>{if(e.target.closest('[data-no]'))$('ep').hidden=true});
 if(cfg?.apiKey){off(true);say('Abriendo el recetario','Un momento.');remote().catch(()=>say('No se puede abrir el recetario','Comprueba la conexión y que config.js esté bien copiado.'))}
-else{off(false);$('trial').hidden=false;watch(local)}
+else{off(false);$('trial').hidden=false;const LE=()=>{try{return JSON.parse(localStorage.getItem('libros'))}catch{return null}},GU=()=>{try{localStorage.setItem('libros',JSON.stringify(libros.map(({id,n,c})=>({id,n,c}))))}catch{}};
+  libros=(LE()||[{id:'a',n:'Nuestras recetas',c:'olivar'}]).map(x=>({...x,g:1,k:0}));const lugar=(id,n)=>id==='a'?n:n+'-'+id;
+  B={abre(id){unwatch();watch(n=>local(lugar(id,n)))},async crea(n,c){const x={id:'l'+Date.now().toString(36),n,c,g:1,k:0};libros.push(x);GU();return x.id},async une(){throw{aviso:'En el modo de prueba no hay invitaciones: hacen falta las cuentas.'}},async guarda(){GU()},async deja(x){for(const n of['recetas','nevera','compra'])localStorage.removeItem(lugar(x.id,n));libros=libros.filter(b=>b!==x);GU()}};
+  if(libros.length){ahora=libros[0].id;B.abre(ahora);rotula()}else sacar()}
 }</script></body></html>

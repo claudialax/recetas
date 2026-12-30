@@ -1,8 +1,8 @@
 // Guarda la app en el dispositivo para que se abra sin conexión.
 // Las recetas las guarda y sincroniza Firebase; aquí solo están los archivos de la app.
-const CACHE = 'recetas-1';
+const CACHE = 'recetas-2';
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
-const APP = ['./', 'index.html', 'config.js', 'manifest.json', 'icono-192.png', 'icono-512.png'];
+const APP = ['./', 'index.html', 'config.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'mesa-movil.webp', 'mesa-pc.webp'];
 const LIB = ['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map(f => SDK + f);
 
 self.addEventListener('install', e => {
